@@ -38,7 +38,7 @@ async function askGemini(prompt, env, withSearch = false) {
 }
 async function makeDailyReport(env, scheduledTime) {
   if (!env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY secret is missing.");
-  if (!env.REPORTS) throw new Error("REPORTS KV binding is missing.");
+  if (!(env.REPORTS || env.BRS_REPORTS)) throw new Error("REPORTS KV binding is missing.");
   const prompt = `You are the daily market-research analyst for B.R.S Info Business AI, a zero-budget digital-product project based in India.
 Use Google Search grounding to research public information. Find ONE practical digital spreadsheet/template or simple digital service opportunity a beginner can create and deliver online.
 Research public marketplace listings, buyer reviews, public freelance job posts, and official seller/payment rules. Do not invent sales volume, demand metrics, ratings, or prices. Clearly distinguish asking prices from confirmed sales.
@@ -59,8 +59,8 @@ Never log in, scrape restricted pages, bypass access controls, copy competitor p
     grounding: result.grounding
   };
   const day = record.generated_at.slice(0, 10);
-  await env.REPORTS.put(`daily-report:${day}`, JSON.stringify(record), { expirationTtl: 7776000 });
-  await env.REPORTS.put("latest-report", JSON.stringify(record), { expirationTtl: 7776000 });
+  await (env.REPORTS || env.BRS_REPORTS).put(`daily-report:${day}`, JSON.stringify(record), { expirationTtl: 7776000 });
+  await (env.REPORTS || env.BRS_REPORTS).put("latest-report", JSON.stringify(record), { expirationTtl: 7776000 });
   return record;
 }
 export default {
@@ -72,8 +72,8 @@ export default {
       return new Response("B.R.S Info Business AI Worker is running.", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }
     if (request.method === "GET" && url.pathname === "/api/report") {
-      if (!env.REPORTS) return json({ error: "REPORTS KV binding is not configured." }, 503, origin);
-      const report = await env.REPORTS.get("latest-report");
+      if (!(env.REPORTS || env.BRS_REPORTS)) return json({ error: "REPORTS KV binding is not configured." }, 503, origin);
+      const report = await (env.REPORTS || env.BRS_REPORTS).get("latest-report");
       return report
         ? new Response(report, { headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders(origin) } })
         : json({ message: "No report has been saved yet." }, 404, origin);
@@ -101,8 +101,8 @@ export default {
         console.log("BRS daily report saved:", report.generated_at);
       } catch (error) {
         console.error("BRS daily research failed:", error?.message || error);
-        if (env.REPORTS) {
-          await env.REPORTS.put("latest-error", JSON.stringify({
+        if ((env.REPORTS || env.BRS_REPORTS)) {
+          await (env.REPORTS || env.BRS_REPORTS).put("latest-error", JSON.stringify({
             at: new Date().toISOString(),
             error: error?.message || "Unknown error"
           }), { expirationTtl: 1209600 });
