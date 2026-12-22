@@ -1,5 +1,5 @@
-
 const ALLOWED_ORIGIN = "https://brsinfo.github.io";
+const MODEL = "gemini-3.8-flash";
 
 function corsHeaders(origin) {
   return {
@@ -9,120 +9,105 @@ function corsHeaders(origin) {
     "Vary": "Origin"
   };
 }
-
 function json(data, status, origin) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      ...corsHeaders(origin)
-    }
+    headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders(origin) }
   });
 }
-
+async function askGemini(prompt, env, withSearch = false) {
+  const payload = {
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    generationConfig: { maxOutputTokens: 1400, temperature: 0.3 }
+  };
+  if (withSearch) payload.tools = [{ google_search: {} }];
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(55000)
+    }
+  );
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data?.error?.message || `Gemini API error ${response.status}`);
+  const answer = (data?.candidates?.[0]?.content?.parts || []).map(part => part.text || "").join("\n").trim();
+  if (!answer) throw new Error("Gemini returned an empty answer.");
+  return { answer, grounding: data?.candidates?.[0]?.groundingMetadata || null };
+}
+async function makeDailyReport(env, scheduledTime) {
+  if (!env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY secret is missing.");
+  if (!env.REPORTS) throw new Error("REPORTS KV binding is missing.");
+  const prompt = `You are the daily market-research analyst for B.R.S Info Business AI, a zero-budget digital-product project based in India.
+Use Google Search grounding to research public information. Find ONE practical digital spreadsheet/template or simple digital service opportunity a beginner can create and deliver online.
+Research public marketplace listings, buyer reviews, public freelance job posts, and official seller/payment rules. Do not invent sales volume, demand metrics, ratings, or prices. Clearly distinguish asking prices from confirmed sales.
+Return:
+1. Date of research.
+2. One opportunity and buyer problem.
+3. Three to five demand signals with URLs and dates where available.
+4. Competitor asking-price examples.
+5. A small MVP feature list.
+6. A cautious test price in INR.
+7. Suitable channels and India seller/payment eligibility cautions.
+8. Three next actions.
+Never log in, scrape restricted pages, bypass access controls, copy competitor products, publish listings, contact customers, submit proposals, or spend money. If evidence is weak, state that clearly.`;
+  const result = await askGemini(prompt, env, true);
+  const record = {
+    generated_at: new Date(scheduledTime || Date.now()).toISOString(),
+    report: result.answer,
+    grounding: result.grounding
+  };
+  const day = record.generated_at.slice(0, 10);
+  await env.REPORTS.put(`daily-report:${day}`, JSON.stringify(record), { expirationTtl: 7776000 });
+  await env.REPORTS.put("latest-report", JSON.stringify(record), { expirationTtl: 7776000 });
+  return record;
+}
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-
-    if (request.method === "OPTIONS") {
-      return new Response(null, {
-        status: 204,
-        headers: corsHeaders(origin)
-      });
-    }
-
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
     const url = new URL(request.url);
-
     if (request.method === "GET" && url.pathname === "/") {
-      return new Response(
-        "B.R.S Info Business AI Worker is running.",
-        { headers: { "Content-Type": "text/plain; charset=utf-8" } }
-      );
+      return new Response("B.R.S Info Business AI Worker is running.", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }
-
-    if (request.method !== "POST" || url.pathname !== "/api/ask") {
-      return json({ error: "Not found" }, 404, origin);
+    if (request.method === "GET" && url.pathname === "/api/report") {
+      if (!env.REPORTS) return json({ error: "REPORTS KV binding is not configured." }, 503, origin);
+      const report = await env.REPORTS.get("latest-report");
+      return report
+        ? new Response(report, { headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders(origin) } })
+        : json({ message: "No report has been saved yet." }, 404, origin);
     }
-
-    if (origin && origin !== ALLOWED_ORIGIN) {
-      return json({ error: "Origin not allowed" }, 403, origin);
-    }
-
-    if (!env.GEMINI_API_KEY) {
-      return json({ error: "GEMINI_API_KEY secret is missing." }, 500, origin);
-    }
-
+    if (request.method !== "POST" || url.pathname !== "/api/ask") return json({ error: "Not found" }, 404, origin);
+    if (origin && origin !== ALLOWED_ORIGIN) return json({ error: "Origin not allowed" }, 403, origin);
+    if (!env.GEMINI_API_KEY) return json({ error: "GEMINI_API_KEY secret is missing." }, 500, origin);
     let body;
+    try { body = await request.json(); }
+    catch { return json({ error: "Request body must be valid JSON." }, 400, origin); }
+    const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
+    if (!prompt) return json({ error: "Please enter a question." }, 400, origin);
+    if (prompt.length > 5000) return json({ error: "Please keep the question under 5,000 characters." }, 413, origin);
     try {
-      body = await request.json();
-    } catch {
-      return json({ error: "Request body must be valid JSON." }, 400, origin);
-    }
-
-    const prompt = typeof body.prompt === "string"
-      ? body.prompt.trim()
-      : "";
-
-    if (!prompt) {
-      return json({ error: "Please enter a question." }, 400, origin);
-    }
-
-    if (prompt.length > 5000) {
-      return json({ error: "Please keep the question under 5,000 characters." }, 413, origin);
-    }
-
-    let upstream;
-
-    try {
-      upstream = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": env.GEMINI_API_KEY
-          },
-          body: JSON.stringify({
-            contents: [
-              {
-                role: "user",
-                parts: [{ text: prompt }]
-              }
-            ],
-            generationConfig: {
-              maxOutputTokens: 800,
-              temperature: 0.4
-            }
-          }),
-          signal: AbortSignal.timeout(25000)
-        }
-      );
+      const result = await askGemini(prompt, env, false);
+      return json({ answer: result.answer }, 200, origin);
     } catch (error) {
-      return json({
-        error: "Gemini connection or timeout error: " +
-          (error?.message || "Please try again.")
-      }, 502, origin);
+      return json({ error: error?.message || "Gemini request failed." }, 502, origin);
     }
-
-    const result = await upstream.json().catch(() => ({}));
-
-    if (!upstream.ok) {
-      return json({
-        error: result?.error?.message || "Gemini request failed.",
-        provider_status: upstream.status
-      }, 502, origin);
-    }
-
-    const answer = (
-      result?.candidates?.[0]?.content?.parts || []
-    ).map(part => part.text || "").join("\n").trim();
-
-    if (!answer) {
-      return json({
-        error: "Gemini returned an empty response."
-      }, 502, origin);
-    }
-
-    return json({ answer }, 200, origin);
+  },
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil((async () => {
+      try {
+        const report = await makeDailyReport(env, controller.scheduledTime);
+        console.log("BRS daily report saved:", report.generated_at);
+      } catch (error) {
+        console.error("BRS daily research failed:", error?.message || error);
+        if (env.REPORTS) {
+          await env.REPORTS.put("latest-error", JSON.stringify({
+            at: new Date().toISOString(),
+            error: error?.message || "Unknown error"
+          }), { expirationTtl: 1209600 });
+        }
+      }
+    })());
   }
 };
