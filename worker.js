@@ -157,6 +157,10 @@ export default {
     ctx.waitUntil((async () => {
       try {
         const report = await makeDailyReport(env, controller.scheduledTime);
+        // Clear any previous scheduled error only after a new report is saved successfully.
+        if (env.REPORTS || env.BRS_REPORTS) {
+          await (env.REPORTS || env.BRS_REPORTS).delete("latest-error");
+        }
         console.log("BRS daily report saved:", report.generated_at);
       } catch (error) {
         console.error("BRS daily research failed:", error?.message || error);
