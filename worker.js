@@ -59,20 +59,23 @@ async function askGemini(prompt, env, withSearch = false) {
 async function makeDailyReport(env, scheduledTime) {
   if (!env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY secret is missing.");
   if (!(env.REPORTS || env.BRS_REPORTS)) throw new Error("REPORTS KV binding is missing.");
-  const prompt = `You are the daily market-research analyst for B.R.S Info Business AI, a zero-budget digital-product project based in India.
-Use Google Search grounding to research public information. Find ONE practical digital spreadsheet/template or simple digital service opportunity a beginner can create and deliver online.
-Research public marketplace listings, buyer reviews, public freelance job posts, and official seller/payment rules. Do not invent sales volume, demand metrics, ratings, or prices. Clearly distinguish asking prices from confirmed sales.
+  const prompt = `You are the opportunity-planning analyst for B.R.S Info Business AI, a zero-budget digital-product project based in India.
+Important: You do NOT have live web search in this request. Do not claim that you visited marketplaces, checked current listings, read reviews, verified demand, or confirmed current prices. Do not invent URLs, sources, sales figures, ratings, dates, or competitor prices.
+Find ONE plausible digital spreadsheet/template or simple digital service opportunity a beginner could create and deliver online. Treat it strictly as an unverified opportunity hypothesis, not proven market demand.
 Return:
-1. Date of research.
-2. One opportunity and buyer problem.
-3. Three to five demand signals with URLs and dates where available.
-4. Competitor asking-price examples.
-5. A small MVP feature list.
-6. A cautious test price in INR.
-7. Suitable channels and India seller/payment eligibility cautions.
-8. Three next actions.
-Never log in, scrape restricted pages, bypass access controls, copy competitor products, publish listings, contact customers, submit proposals, or spend money. If evidence is weak, state that clearly.`;
-  const result = await askGemini(prompt, env, true);
+1. Date of report and a clear label: "Opportunity hypothesis — live market evidence not yet checked".
+2. Buyer problem and likely audience (mark assumptions).
+3. Why the idea may be useful, without claiming verified demand.
+4. Three exact search queries the human research process should run on marketplaces/search engines.
+5. What evidence to collect: active buyer requests, recent reviews, repeated pain points, and seller price ranges.
+6. A small original MVP feature list.
+7. A cautious test-price hypothesis in INR, clearly not a verified market price.
+8. Suitable channels to investigate and India seller/payment eligibility checks.
+9. Three next actions, prioritizing evidence validation before product creation.
+Never log in, scrape restricted pages, bypass access controls, copy competitor products, publish listings, contact customers, submit proposals, or spend money. If uncertain, state that clearly.`;
+  // Search grounding is unavailable to this project's current Gemini 3 free-tier setup.
+  // Keep this request text-only and label all market ideas as unverified hypotheses.
+  const result = await askGemini(prompt, env, false);
   const record = {
     generated_at: new Date(scheduledTime || Date.now()).toISOString(),
     report: result.answer,
