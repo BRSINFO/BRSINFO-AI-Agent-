@@ -21,17 +21,35 @@ async function askGemini(prompt, env, withSearch = false) {
     generationConfig: { maxOutputTokens: 1400, temperature: 0.3 }
   };
   if (withSearch) payload.tools = [{ google_search: {} }];
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(55000)
+  let response;
+  let data = {};
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(55000)
+        }
+      );
+      data = await response.json().catch(() => ({}));
+      if (response.ok) break;
+      if (![429, 503].includes(response.status) || attempt === 1) {
+        throw new Error(data?.error?.message || `Gemini API error ${response.status}`);
+      }
+      const retryAfter = Number(response.headers.get("Retry-After"));
+      const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.min(retryAfter * 1000, 4000)
+        : 1500;
+      await new Promise(resolve => setTimeout(resolve, waitMs));
+    } catch (error) {
+      if (attempt === 1 || !/fetch failed|network|timeout/i.test(error?.message || "")) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1000));
     }
-  );
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data?.error?.message || `Gemini API error ${response.status}`);
+  }
+  if (!response?.ok) throw new Error(data?.error?.message || "Gemini request failed after retry.");
   const answer = (data?.candidates?.[0]?.content?.parts || []).map(part => part.text || "").join("\n").trim();
   if (!answer) throw new Error("Gemini returned an empty answer.");
   return { answer, grounding: data?.candidates?.[0]?.groundingMetadata || null };
