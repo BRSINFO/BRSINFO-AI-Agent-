@@ -1,5 +1,5 @@
 const ALLOWED_ORIGIN = "https://brsinfo.github.io";
-const MODEL = "gemini-3.8-flash";
+const MODEL = "gemini-3.5-flash-lite";
 
 function corsHeaders(origin) {
   return {
