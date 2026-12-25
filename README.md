@@ -42,3 +42,8 @@ The first launch target is 1 January 2027. The initial release is an MVP, not a 
 ## Product quality policy
 
 Quality first, premium presentation second, sales and profit after that. Products must be original, useful, tested, flexible for customers, and must not copy competitors' protected work. Spreadsheet formulas should be tested and protected where appropriate while intended input cells remain editable.
+
+
+## Free-tier research limitation
+
+The scheduled Worker report is text-only while Google Search grounding is unavailable to this project's Gemini 3 free-tier API setup. It must label ideas as unverified hypotheses and provide validation queries/checklists rather than claiming live market research. Verify market evidence separately before product decisions.
