@@ -23,7 +23,8 @@ async function askGemini(prompt, env, withSearch = false) {
   if (withSearch) payload.tools = [{ google_search: {} }];
   let response;
   let data = {};
-  for (let attempt = 0; attempt < 2; attempt++) {
+  const retryableStatuses = [408, 429, 500, 502, 503, 504];
+  for (let attempt = 0; attempt < 3; attempt++) {
     try {
       response = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
@@ -36,20 +37,21 @@ async function askGemini(prompt, env, withSearch = false) {
       );
       data = await response.json().catch(() => ({}));
       if (response.ok) break;
-      if (![429, 503].includes(response.status) || attempt === 1) {
+      if (!retryableStatuses.includes(response.status) || attempt === 2) {
         throw new Error(data?.error?.message || `Gemini API error ${response.status}`);
       }
       const retryAfter = Number(response.headers.get("Retry-After"));
+      const exponentialDelay = 1000 * (2 ** attempt);
       const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
-        ? Math.min(retryAfter * 1000, 4000)
-        : 1500;
+        ? Math.min(retryAfter * 1000, 8000)
+        : exponentialDelay;
       await new Promise(resolve => setTimeout(resolve, waitMs));
     } catch (error) {
-      if (attempt === 1 || !/fetch failed|network|timeout/i.test(error?.message || "")) throw error;
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      if (attempt === 2 || !/fetch failed|network|timeout/i.test(error?.message || "")) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1000 * (2 ** attempt)));
     }
   }
-  if (!response?.ok) throw new Error(data?.error?.message || "Gemini request failed after retry.");
+  if (!response?.ok) throw new Error(data?.error?.message || "Gemini request failed after retries.");
   const answer = (data?.candidates?.[0]?.content?.parts || []).map(part => part.text || "").join("\n").trim();
   if (!answer) throw new Error("Gemini returned an empty answer.");
   return { answer, grounding: data?.candidates?.[0]?.groundingMetadata || null };
@@ -98,7 +100,13 @@ export default {
     }
     if (request.method === "GET" && url.pathname === "/api/status") {
       const store = env.REPORTS || env.BRS_REPORTS;
-      if (!store) return json({ ok: false, kv_configured: false, report_available: false }, 503, origin);
+      if (!store) return json({
+        ok: false,
+        kv_configured: false,
+        gemini_key_configured: !!env.GEMINI_API_KEY,
+        report_available: false,
+        diagnostic: "Cloudflare KV binding REPORTS is missing from the deployed Worker."
+      }, 200, origin);
       const [latest, lastError] = await Promise.all([
         store.get("latest-report"),
         store.get("latest-error")
@@ -120,6 +128,7 @@ export default {
       return json({
         ok: !!reportMeta,
         kv_configured: true,
+        gemini_key_configured: !!env.GEMINI_API_KEY,
         report_available: !!reportMeta,
         latest_report: reportMeta,
         last_scheduled_error: errorMeta
