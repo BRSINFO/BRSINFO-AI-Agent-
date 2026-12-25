@@ -1,3 +1,7 @@
 name = "silent-bonus-57f2"
 main = "worker.js"
 compatibility_date = "2026-12-21"
+
+[[kv_namespaces]]
+binding = "REPORTS"
+id = "9d7c13da96ff4c9693c43cd3415c412b"
