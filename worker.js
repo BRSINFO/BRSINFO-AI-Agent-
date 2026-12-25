@@ -78,6 +78,35 @@ export default {
         ? new Response(report, { headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders(origin) } })
         : json({ message: "No report has been saved yet." }, 404, origin);
     }
+    if (request.method === "GET" && url.pathname === "/api/status") {
+      const store = env.REPORTS || env.BRS_REPORTS;
+      if (!store) return json({ ok: false, kv_configured: false, report_available: false }, 503, origin);
+      const [latest, lastError] = await Promise.all([
+        store.get("latest-report"),
+        store.get("latest-error")
+      ]);
+      let reportMeta = null;
+      let errorMeta = null;
+      try {
+        if (latest) {
+          const parsed = JSON.parse(latest);
+          reportMeta = { generated_at: parsed.generated_at || null, has_report: !!parsed.report };
+        }
+        if (lastError) {
+          const parsedError = JSON.parse(lastError);
+          errorMeta = { at: parsedError.at || null, error: parsedError.error || "Unknown scheduled-task error" };
+        }
+      } catch {
+        return json({ ok: false, kv_configured: true, status_error: "Stored status data could not be parsed." }, 500, origin);
+      }
+      return json({
+        ok: !!reportMeta,
+        kv_configured: true,
+        report_available: !!reportMeta,
+        latest_report: reportMeta,
+        last_scheduled_error: errorMeta
+      }, 200, origin);
+    }
     if (request.method !== "POST" || url.pathname !== "/api/ask") return json({ error: "Not found" }, 404, origin);
     if (origin && origin !== ALLOWED_ORIGIN) return json({ error: "Origin not allowed" }, 403, origin);
     if (!env.GEMINI_API_KEY) return json({ error: "GEMINI_API_KEY secret is missing." }, 500, origin);
