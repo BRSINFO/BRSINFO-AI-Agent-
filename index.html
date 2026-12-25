@@ -81,7 +81,7 @@ async function loadReport(){
   const sr=await fetch(API+'/api/status',{cache:'no-store'});
   const sd=await sr.json();
   if(!sr.ok) throw new Error(sd.error||'Status endpoint unavailable ('+sr.status+').');
-  if(!sd.kv_configured){status.textContent='Storage is not connected. Please check the Worker KV binding.';reportBox.textContent='No report available.';return;}
+  if(!sd.kv_configured){status.textContent='Storage is not connected. '+(sd.diagnostic||'Please check the Worker KV binding.')+' Gemini key configured: '+(sd.gemini_key_configured?'Yes':'No')+'.';reportBox.textContent='Daily report storage is unavailable until the Cloudflare KV binding is connected to the deployed Worker.';return;}
   if(sd.report_available&&sd.latest_report){
    status.textContent='Agent storage connected · Latest report: '+(sd.latest_report.generated_at||'time unavailable');
   }else{
