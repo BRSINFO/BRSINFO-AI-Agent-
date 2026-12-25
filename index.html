@@ -91,12 +91,15 @@ async function loadReport(){
    status.textContent+='\nLast scheduled error: '+(sd.last_scheduled_error.error||'Unknown error');
   }
   const rr=await fetch(API+'/api/report',{cache:'no-store'});
-  const rd=await rr.json();
+  const reportText=await rr.text();
+  let rd={};
+  try{rd=reportText?JSON.parse(reportText):{};}catch{throw new Error('Report API returned invalid data (HTTP '+rr.status+').');}
   if(rr.ok&&rd.report){reportBox.textContent=rd.report;}
-  else{reportBox.textContent=rd.message||rd.error||'No report has been saved yet.';}
+  else if(rr.status===404){reportBox.textContent='No daily research report has been saved yet. The next scheduled run is expected at 7:00 AM IST.';}
+  else{reportBox.textContent='Report API error (HTTP '+rr.status+'): '+(rd.error||rd.message||'Unknown response');}
  }catch(error){
   status.textContent='Could not check agent status: '+error.message;
-  reportBox.textContent='Report could not be loaded. Please try Refresh later.';
+  reportBox.textContent='Report loading issue: '+error.message+'. Please use Refresh Status & Report to try again.';
  }finally{button.disabled=false;}
 }
 async function askAI(){
