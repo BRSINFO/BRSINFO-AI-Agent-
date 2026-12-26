@@ -16,3 +16,16 @@ A further inspection of the v1.2 candidate confirmed:
 A test-candidate ZIP package was assembled with the v1.2 workbook, v1.2 Quick Start Guide, two illustrative preview images, the mobile compatibility checklist and a README clearly stating that this package is not approved for paid customer release.
 
 **Release remains HOLD.** These checks do not establish real Android or Google Sheets compatibility, and the preview images are not workbook screenshots. Actual target-app and real-user testing remain mandatory before release.
+
+
+## 13. Real-user testing system prepared — 26 December 2026
+
+Prepared two controlled testing documents:
+- `BRS_Companion_v1_2_Real_User_Feedback_Form.pdf`: captures tester code, device/app version, six task outcomes, 1–5 usability ratings and free-text feedback. It instructs testers not to submit personal identifiers, actual resume contents or sensitive data.
+- `BRS_Companion_v1_2_User_Test_Session_Guide.pdf`: provides facilitator instructions, six core tasks, issue severity levels and release gates.
+
+The test plan distinguishes usability feedback from market-demand validation. A small group of testers can reveal defects but cannot establish broad market demand.
+
+No real-user session has yet been conducted. No tester feedback or device compatibility result is being claimed.
+
+**Release remains HOLD** until actual target-app testing and real-user sessions have been completed, issues triaged and retested, and all critical/high-severity defects closed.
