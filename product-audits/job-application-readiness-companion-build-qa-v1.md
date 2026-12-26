@@ -132,3 +132,17 @@ Both source workbooks were opened and converted through LibreOffice 25.2 headles
 No real Android device or Google Sheets app was operated in this audit. No independent real-user test or willingness-to-pay validation was performed. Illustrative preview art is not a screenshot of the workbook UI. Desktop structure, formula and package checks do not establish mobile usability or customer acceptance.
 
 **Release remains HOLD.** Do not claim Android/Google Sheets compatibility or paid-customer readiness. Next release gates: real-device open/edit/save/reopen checks, accessibility/mobile layout review, real-user task sessions, defect closure/retest, and marketplace/payment/delivery policy checks.
+
+
+## 17. Mobile compatibility protocol and static workbook inspection — 26 December 2026
+
+Created `BRS_Premium_Bundle_Mobile_Compatibility_Test_Protocol_v1.pdf` defining target-app test cases for opening/importing, layout/navigation, dropdowns, formulas, input-cell editability, save/reopen, Google Sheets round-trip and phone usability. It also specifies privacy-safe evidence capture and release gates.
+
+Additional static inspection of the two source workbooks confirmed:
+- Toolkit Premium: 6 worksheets, 219 formula cells, 4 data-validation rules, 1 dashboard chart, 0 external workbook links, 0 defined names; freeze panes present on all sheets.
+- Companion v1.2: 6 worksheets, 152 formula cells, 10 data-validation rules, no charts, 0 external workbook links, 0 defined names; freeze panes present on all sheets.
+- Functions detected include IF, TEXT, ROW, COUNTIF/COUNTIFS, TODAY and SUM in Toolkit; IF, TEXT, ROW, IFERROR, COUNTIF/COUNTIFS in Companion.
+
+These are static file-inspection results only. They do not demonstrate that Excel for Android or Google Sheets renders or calculates identically. The current workbooks do not enforce worksheet protection; users should be guided to avoid overwriting formula cells. No Android device execution or live Google Sheets round-trip was performed in this session.
+
+**Release remains HOLD.** Mobile test evidence and real-user feedback remain outstanding.
