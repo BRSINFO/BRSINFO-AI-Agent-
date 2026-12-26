@@ -88,3 +88,25 @@ Included supporting files:
 The ZIP passed archive integrity verification. This is a packaging check only; it does not constitute end-user workbook compatibility testing or market validation.
 
 **Release remains HOLD.** The ZIP is an internal test-candidate package, not an approved paid-customer release. Android / Google Sheets testing, real-user sessions, defect remediation/retesting and marketplace/payment/delivery checks remain outstanding. The two workbooks are separate and do not automatically sync.
+
+
+## 17. Independent desktop self-test of both bundle workbooks — 26 December 2026
+
+Performed a fresh structural inspection and LibreOffice headless recalculation on temporary test copies of the two workbooks. The original product files were not modified.
+
+### Toolkit Premium workbook
+- Confirmed six expected worksheets, automatic calculation mode, zero external workbook links, 219 formulas in total (17 Dashboard, 200 Applications, 2 Weekly Planner), three dropdown validations on Applications and one on Interview Prep.
+- Inserted five fictional QA applications into a temporary copy: Applied, Interview, Offer, Rejected and Withdrawn.
+- LibreOffice recalculation returned Dashboard totals: 5 applications, 1 Applied, 1 Interview, 1 Offer, 1 overdue follow-up and 1 interview in the next seven days.
+- Application ID formulas generated BRS-001 through BRS-005.
+
+### Companion v1.2 workbook
+- Confirmed six expected worksheets, automatic calculation mode, zero external workbook links and 152 formulas (100 Answer Bank, 50 Resume Versions, 2 Pre-submit Check).
+- Confirmed dropdown validation counts: 3 Answer Bank, 2 Resume Versions, 3 Evidence Map, 2 Pre-submit Check.
+- Temporary sample entries generated ANS-001 and RES-001 IDs.
+- Checklist test with one completed item and thirteen outstanding applicable items recalculated to 7.14% complete and 12 outstanding checks after one item was marked not applicable; the percentage is 1/14 because the workbook's other thirteen checks remain applicable and incomplete.
+
+### Scope and limitations
+These are repeatable desktop/LibreOffice structural and formula tests using fictional data. They do not test Excel mobile, Google Sheets mobile, Android display/keyboard usability, real-world user comprehension, marketplace demand, payment processing or delivery. No external testers were contacted and no real-user validation is claimed.
+
+**Release remains HOLD.** Desktop self-tests passed for the tested scenarios; real target-app and real-user testing remain outstanding.
