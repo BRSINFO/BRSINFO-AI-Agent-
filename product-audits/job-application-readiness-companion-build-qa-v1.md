@@ -165,3 +165,21 @@ Validation results:
 The original approved files remain preserved. These are candidate revisions, not a final replacement release. Android Excel and Google Sheets behaviour has not been directly tested; real-user testing remains outstanding. Formula protection can behave differently after import to Google Sheets and must be checked in the target apps.
 
 **Release remains HOLD.** No customer-ready or mobile-compatible claim is approved at this stage.
+
+
+## 17. Formula protection and controlled regression on protected candidate copies — 26 December 2026
+
+Created separate protected candidate copies; the previously approved original workbooks were not overwritten.
+
+- Toolkit candidate: 219/219 formula cells locked; all 6 sheets protected; 271 populated non-formula cells remain unlocked.
+- Companion candidate: 152/152 formula cells locked; all 6 sheets protected; 138 populated non-formula cells remain unlocked.
+- Protection is enabled without a password. This is accidental-edit protection, not a security boundary.
+- LibreOffice XLSX round-trip retained all 219 Toolkit formulas and 152 Companion formulas, with formula locks and sheet protection retained.
+- Controlled dummy-data Toolkit regression: dashboard showed 5 applications, 2 Applied, 1 Interview, 1 Offer, 2 overdue follow-ups and 3 upcoming interview dates (the three upcoming dates match the dummy test data).
+- Controlled dummy-data Companion regression: 5 completed checks out of 13 applicable checks = 38.46%, with 8 outstanding; a Not Applicable row was excluded.
+- Regression report: `BRS_Protected_Workbook_Regression_Test_Report_v1_1.pdf`.
+- New internal test-candidate package: `BRS_Job_Search_Premium_Bundle_v1_2_Regression_Tested_Candidate.zip` (16 files; ZIP integrity check passed).
+
+**Limitations remain:** these are desktop LibreOffice tests on controlled copies. Android Excel / Google Sheets behaviour and genuine first-time-user usability have not been tested. The two workbooks remain separate and do not automatically sync. Preview artwork is illustrative, not a workbook screenshot.
+
+**Release remains HOLD.** Do not describe the bundle as customer-ready or publish it for paid sale until target-app testing, real-user testing, defect closure/retest and marketplace/payment/delivery checks are evidenced.
