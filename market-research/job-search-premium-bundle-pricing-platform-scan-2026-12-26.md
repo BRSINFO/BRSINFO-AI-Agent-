@@ -150,3 +150,24 @@ Sources:
 - https://kreato.co.in/lp/sell-excel-templates-india
 - https://www.kreato.shop/refund
 - https://www.kreato.co.in/about
+
+
+## 11. Support contact verified and next-stage preparation — 26 December 2026
+
+Kreato's live official homepage, About page, Pricing page and How-it-works page publish **info@kreato.co.in** as the support contact. This confirms the address shown in the draft support email; it does not mean the email has been sent or that Kreato has replied.
+
+Official sources:
+- https://kreato.co.in/ (FAQ and footer contact)
+- https://kreato.co.in/about (company contact)
+- https://kreato.co.in/pricing
+- https://kreato.co.in/how-it-works
+
+The public How-it-works page says its guides include a practice version to try adding a product, building a bundle and setting up a link-in-bio page without an account. This is a useful no-KYC way to learn the workflow before onboarding. It is not a live seller account or a real payment/delivery test.
+
+Next stage:
+1. Send the prepared seller-terms clarification email to info@kreato.co.in only after the user explicitly authorizes sending through an available email integration; otherwise leave it as a ready draft.
+2. In parallel, use Kreato's public practice guides without signing in, submitting KYC or uploading our paid bundle.
+3. Prepare a private release folder containing only the approved formula-protected candidate workbooks, PDF guides, listing copy, licence, compatibility statement and support/FAQ notes. Do not publish.
+4. Keep RELEASE HOLD until written platform answers and actual Android/Google Sheets plus first-time-user testing are complete.
+
+No email sent, no account created, no KYC submitted, no upload or listing published.
