@@ -146,3 +146,22 @@ Additional static inspection of the two source workbooks confirmed:
 These are static file-inspection results only. They do not demonstrate that Excel for Android or Google Sheets renders or calculates identically. The current workbooks do not enforce worksheet protection; users should be guided to avoid overwriting formula cells. No Android device execution or live Google Sheets round-trip was performed in this session.
 
 **Release remains HOLD.** Mobile test evidence and real-user feedback remain outstanding.
+
+
+## 17. Formula-protection candidate v1.1 — 26 December 2026
+
+Created separate working candidate copies; the previously approved source workbooks were not modified:
+- BRS_Job_Search_Toolkit_Premium_Formula_Protected_Candidate_v1.xlsx
+- BRS_Job_Application_Readiness_Companion_v1_3_Formula_Protected_Candidate.xlsx
+
+All populated non-formula cells were left editable and formula cells were locked. Sheet protection was enabled on every sheet without a password, as a convenience against accidental edits only; this is not a security control and users can remove it.
+
+Validation results:
+- Toolkit: 219 of 219 formula cells locked; all 6 sheets protected.
+- Companion: 152 of 152 formula cells locked; all 6 sheets protected.
+- LibreOffice XLSX round-trip: Toolkit retained 219 formulas and 219 locked formula cells; Companion retained 152 formulas and 152 locked formula cells; sheet protection remained enabled on all sheets.
+- New internal test-candidate ZIP v1.1 contains 15 files, including both protected candidate workbooks and the Mobile Compatibility Test Protocol; ZIP integrity check passed.
+
+The original approved files remain preserved. These are candidate revisions, not a final replacement release. Android Excel and Google Sheets behaviour has not been directly tested; real-user testing remains outstanding. Formula protection can behave differently after import to Google Sheets and must be checked in the target apps.
+
+**Release remains HOLD.** No customer-ready or mobile-compatible claim is approved at this stage.
