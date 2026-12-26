@@ -99,3 +99,54 @@ No account has been created, no KYC submitted, no bank/PAN information collected
 2. If acceptable, create a private/draft store only; do not publish or accept payment.
 3. Test download delivery using a clearly marked test product only after understanding any payment/refund consequences.
 4. Maintain Release HOLD until Android/Google Sheets and real-user tests pass.
+
+
+## 10. Full Kreato legal and operational terms review — 26 December 2026
+
+Reviewed the live public Terms of Service (last updated 22 Dec 2026, v1.11), Privacy Policy (last updated 17 Dec 2026), pricing / Excel seller pages, and public refund policy.
+
+### What the current terms establish
+- Kreato says it is a marketplace operated by CLYROSOFT SOLUTIONS (OPC) PRIVATE LIMITED; independent creators are the sellers. Kreato says it facilitates discovery, payment and delivery, and does not verify or take legal responsibility for asset quality/originality. IP claims and legal liability relating to uploaded assets rest with the creator.
+- Creator retains ownership; listing grants Kreato a non-exclusive licence to display and deliver the asset to buyers.
+- Creator must provide accurate bank/tax details and postal address for payouts. Terms say the postal address is not shown on the storefront and is shared with payment partners, tax authorities or where legally required.
+- Weekly payouts are subject to valid bank account, PAN and postal address being on file. Kreato may delay payouts for suspected fraud or disputes.
+- Download links are valid for three downloads and expire thereafter.
+- Buyer platform fee is 3% (including GST) unless seller chooses to absorb it. Platform fee is 5% plus GST for products/bundles above ₹20; international sales and foreign-issued cards may incur a 10% platform fee. Payment processing fees are stated to be absorbed by Kreato.
+- Kreato can suspend/terminate accounts for terms violations. Pending earnings may be withheld for prohibited-content violations, fraud or chargebacks; in other cases, pending earnings are reviewed and paid within 30 days.
+- Terms specify Indian law and exclusive court jurisdiction in Akola, Maharashtra.
+- Privacy policy says creator data includes Google OAuth profile, bank account, PAN, postal address, uploaded files and metadata. It says it does not sell personal data; lists Razorpay, Supabase, Cloudflare, Resend and AI providers as data recipients for specified services. It says transaction data is retained for 8 years and account/non-financial data deletion can be requested by email.
+- The public refund policy says delivered/accessed digital products are generally non-refundable, with exceptions including non-delivery within 24 hours, material mismatch, duplicate charge or a seller-offered guarantee. It says Kreato may refund a buyer and recover the amount from pending creator payouts. The public refund page is hosted on kreato.shop and dated March 2025, while current seller terms/privacy are on kreato.co.in and dated December 2026. The applicable policy/version needs written confirmation.
+
+### Risk assessment for B.R.S
+- **IP / product liability:** We must own or have rights to every workbook, guide, image and font. Maintain original source files and QA records. Do not promise that Kreato checks originality or quality.
+- **Payout interruption:** Do not treat dashboard balance as cash received. Maintain a reserve and avoid spending pending earnings until bank settlement.
+- **Refund / chargeback:** Keep a clear listing description, screenshots, compatibility disclosure, version number, delivery instructions and support contact. Do not advertise unverified Android/Google Sheets compatibility.
+- **Download limit:** Three downloads may be inconvenient for customers who change devices or lose files. Ask whether failed downloads/resets can be handled by support.
+- **Privacy:** PAN, bank and address are required for payouts. Never send these details in ordinary email or chat; enter them only through verified account onboarding if the platform is approved.
+- **Account closure:** Obtain written clarification on pending earnings, account/data deletion and financial-record retention.
+- **Policy consistency:** The older refund page's domain/date and the current terms' version/date should be reconciled before publishing.
+
+### Written confirmation required before account creation or upload
+Send support a written request asking:
+1. Is the current seller agreement a written seller contract for creators, and can the complete agreement/version be supplied before signup?
+2. Which refund policy legally applies to sales made on kreato.co.in, and will the March 2025 kreato.shop refund policy be updated/aligned?
+3. Under what exact conditions can payouts be held, for how long, and what evidence/review/appeal process applies?
+4. For a buyer refund or chargeback, what fees/amounts can be deducted from pending payouts or future balances?
+5. Can a creator reset a buyer's download count or reissue a secure link after the three-download limit?
+6. What happens to pending earnings and uploaded files if the creator closes an account or Kreato terminates it for a reason other than fraud/prohibited content?
+7. What is the process and timeline for deleting creator personal data, given the stated 8-year retention for transaction records?
+8. Confirm Excel workbooks, PDF guides and ZIP bundles are permitted, including a bundle containing both XLSX workbooks and PDF instructions.
+9. Confirm whether buyer-facing 3% fee is added to checkout by default and whether the seller can absorb it; confirm all fee/tax/TDS deductions with an example statement.
+10. Provide the grievance officer / complaints contact and the dispute escalation process.
+
+### Decision update
+Kreato remains a **conditional first test, not yet approved for live selling**. The platform's public terms answer many questions but also make creator responsibility and payout-hold powers explicit. Do not create an account, submit KYC, upload a paid product, publish a listing or accept payment until written answers are received and reviewed. Payhip + Razorpay remains the fallback for comparison.
+
+Sources:
+- https://kreato.co.in/terms
+- https://kreato.co.in/privacy
+- https://kreato.co.in/pricing
+- https://kreato.co.in/lp/sell-digital-products-india
+- https://kreato.co.in/lp/sell-excel-templates-india
+- https://www.kreato.shop/refund
+- https://www.kreato.co.in/about
