@@ -115,3 +115,29 @@ The v1.1 prototype passed the structural, basic formula, checklist edge-case and
 2. Ask a small number of job seekers to complete a realistic workflow and record friction points.
 3. Correct any defects and re-run the QA matrix.
 4. Only then decide whether to prepare final marketplace listing materials.
+
+
+## 12. Mobile-layout refinement — v1.2
+
+Created a separate layout-refined workbook:
+`BRS_Job_Application_Readiness_Companion_v1_2_Mobile_Layout.xlsx`
+
+Changes:
+- Narrowed the column widths across the register sheets to reduce, but not eliminate, horizontal scrolling.
+- Set a more phone-conscious 80% initial zoom.
+- Kept header wrapping, frozen header rows and existing filters.
+- Added a short mobile-use note to Start Here, recommending landscape entry and adjusting zoom for reading versus typing.
+- Set print scaling to fit one page wide for more predictable print/PDF output.
+
+Regression checks on a LibreOffice-recalculated copy:
+- Six expected sheets remained present.
+- All 152 formulas remained present.
+- Dropdown validation counts remained unchanged: Answer Bank 3, Resume Versions 2, Evidence Map 3, Pre-submit Check 2.
+- Blank checklist still recalculated to 0% complete and 14 outstanding checks.
+- Mobile-use note was retained after recalculation.
+
+**Result:** Pass for file-structure and formula regression checks. This does not constitute an Android device test or Google Sheets compatibility test. The v1.2 workbook is a layout refinement only; do not advertise mobile compatibility until actual app testing is complete.
+
+## 13. Updated release decision
+
+**HOLD — not yet customer-release approved.** Use v1.2 as the candidate for the next round of real-app testing. Retain v1.1 as the prior internal prototype. Do not overwrite or change the separate B.R.S Job Search Toolkit Premium Edition.
