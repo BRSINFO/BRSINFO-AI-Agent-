@@ -183,3 +183,39 @@ Created separate protected candidate copies; the previously approved original wo
 **Limitations remain:** these are desktop LibreOffice tests on controlled copies. Android Excel / Google Sheets behaviour and genuine first-time-user usability have not been tested. The two workbooks remain separate and do not automatically sync. Preview artwork is illustrative, not a workbook screenshot.
 
 **Release remains HOLD.** Do not describe the bundle as customer-ready or publish it for paid sale until target-app testing, real-user testing, defect closure/retest and marketplace/payment/delivery checks are evidenced.
+
+
+## 18. Mobile screenshots and independent recalculation checks — 26 December 2026
+
+The user supplied screenshots from Google Sheets on Android while opening the formula-protected candidate files.
+
+### Companion observations from screenshots
+- All six sheets were visibly opened: Start Here, Answer Bank, Resume Versions, Evidence Map, Pre-submit Check and Fresher Guide.
+- The Answer Bank Question Category dropdown opened and displayed a list of 10 items; visible examples included Motivation, Strengths, Learning/Weakness, Teamwork and Problem Solving.
+- A temporary text value ("Test") was entered in an Answer Bank draft-answer cell, demonstrating that this input cell accepted text. The user's test entry was not present in the source candidate file used for automated checks.
+- Pre-submit Check displayed 0.0% completion and 14 outstanding applicable checks before a recalculation interaction.
+- No compatibility warning was visible in the supplied Companion screenshots. This is not proof that every feature is compatible.
+
+### Toolkit observation
+- Toolkit sheets visibly opened in Google Sheets Android.
+- Google Sheets displayed: "Some shapes will be removed." The user was advised not to edit/save that imported source. This warning is specific evidence of a visual/shape compatibility limitation; it does not by itself show that formulas or dropdowns are broken.
+
+### Independent desktop recalculation tests
+Used temporary copies and LibreOffice headless with an isolated profile; original candidate workbooks were not changed.
+- Toolkit: inserted five fictional applications. Dashboard recalculated to 5 total, 2 Applied, 1 Interview, 1 Offer, 2 overdue follow-ups and 3 upcoming interviews in the next seven days.
+- Companion: marked one of 14 applicable checklist rows complete. Formula recalculated to 7.14% completion and 13 outstanding checks.
+
+### Structural audit
+- Toolkit: 219 formulas, all 219 formula cells locked, all 6 sheets protected, 4 list validations, one chart/drawing part.
+- Companion: 152 formulas, all 152 formula cells locked, all 6 sheets protected, 10 list validations, no drawing parts or charts.
+- Sheet protection has no password and is accidental-edit protection, not security.
+
+### Current status
+Desktop formula/structure checks passed for the scenarios above. Companion has promising initial Google Sheets Android observations, but formula recalculation and protection have not yet been verified in the app. Toolkit has a visible shape-removal warning. Native Google Sheets compatibility, save/reopen integrity, all dropdowns, formula protection and real-user usability remain **NOT VERIFIED**.
+
+**Release remains HOLD.** Do not save changes to the Toolkit imported source in Google Sheets. Do not claim either workbook is fully Google Sheets compatible. Preserve the approved Excel candidate files; any Sheets-native edition must be a separate derivative with its own QA and release approval.
+
+Evidence files created:
+- `BRS_Desktop_and_Structural_QA_Report_v1_2.pdf`
+- `BRS_Automated_QA_Results_v1_2.xlsx`
+- `BRS_QA_Results_Pack_v1_2.zip`
