@@ -171,3 +171,23 @@ Next stage:
 4. Keep RELEASE HOLD until written platform answers and actual Android/Google Sheets plus first-time-user testing are complete.
 
 No email sent, no account created, no KYC submitted, no upload or listing published.
+
+
+## 12. Public practice guide review and private release prep — 26 December 2026
+
+Reviewed Kreato's public no-account practice pages:
+- Add product sandbox: https://kreato.co.in/guides/add-asset
+- Bundle builder sandbox: https://kreato.co.in/guides/bundles
+- Workflow overview: https://kreato.co.in/how-it-works
+
+The add-product sandbox states that it supports Excel, PDF and ZIP file types, offers product fields such as title/category/description/price/usage licence/download limit/screenshots, and distinguishes Save as draft from Publish. The bundle sandbox requires at least two existing published and priced products before creating a bundle. These are public practice simulations, not a live account, live payment test or confirmation that the exact B.R.S bundle has been approved by Kreato.
+
+Created private preparation archive:
+- /mnt/data/BRS_Kreato_Private_Store_Preparation_Pack_v1.zip
+- Contains draft product listing, draft personal-use licence, pre-publish checklist, public practice guide references, existing QA candidate ZIP, regression report and mobile compatibility test protocol.
+- ZIP integrity check passed; 7 files.
+- The archive is for internal preparation only. The listing and licence are drafts; the compatibility statement is deliberately transparent because Android Excel / Google Sheets real-device testing remains incomplete.
+
+Email status: the support clarification draft is prepared, but no email integration is available in this session and no email was sent. The user has authorized proceeding; they may send the draft manually to info@kreato.co.in.
+
+No Kreato account created, no KYC submitted, no product uploaded, no listing published, no payment accepted. RELEASE HOLD remains in force pending written platform clarification and real-user/mobile compatibility tests.
