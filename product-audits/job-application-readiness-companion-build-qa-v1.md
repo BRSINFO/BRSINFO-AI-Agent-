@@ -1,9 +1,9 @@
-# B.R.S Job Application Readiness Companion — Build & QA Report v1.2
+# B.R.S Job Application Readiness Companion — Build & QA Report v1.3
 
-**Status:** Prototype v1.1 workbook; internal structural, formula and checklist edge-case tests passed. Customer release remains on hold.  
+**Status:** Prototype v1.1 workbook; internal structural, formula, checklist edge-case and simulated workflow tests passed. Customer release remains on hold.  
 **Workbook:** `BRS_Job_Application_Readiness_Companion_v1_1.xlsx`  
 **Specification:** [Job Application Readiness Companion v1 specification](../product-specs/job-application-readiness-companion-v1-spec.md)  
-**QA and customer-materials update:** 26 December 2026
+**QA update:** 26 December 2026
 
 ## 1. Product scope
 
@@ -50,7 +50,28 @@ Recalculated test copies using LibreOffice:
 
 Test copies were used; the source v1 workbook was not modified.
 
-## 5. Customer quick-start guide and preview assets
+## 5. Simulated fresher workflow
+
+A fictional entry-level Data Support applicant was entered into a separate test copy:
+
+- Answer Bank produced `ANS-001`.
+- Resume Versions produced `RES-001`.
+- A sample academic-project evidence entry was recorded.
+- Five applicable checks were marked complete; one non-applicable row was also marked completed to exercise the edge case.
+- The recalculated completion was 38.46% (5 of 13 applicable checks); 8 applicable checks remained outstanding.
+
+**Result:** Pass for this simulated workflow in LibreOffice. This is not a real-user study and does not establish Android or Google Sheets behavior.
+
+## 6. Mobile layout risk review
+
+A structural review of the actual column widths found that the main registers have nine columns each. Approximate combined column-width totals are 253 units (Answer Bank), 235 (Resume Versions), and 262 (Evidence Map); the Pre-submit Check has five columns and about 162 units. These widths make horizontal scrolling on a phone a foreseeable usability risk. This is a risk assessment from workbook layout, not a device test.
+
+A separate manual compatibility checklist has been prepared:
+`BRS_Companion_Mobile_Compatibility_Test_Checklist_v1_1.pdf`
+
+It covers opening/import, readability, horizontal navigation, frozen headers, dropdowns, formula IDs, checklist calculations, save/reopen, Google Sheets round-trip and PDF/print output. The checklist must be completed on the actual target apps before compatibility is claimed.
+
+## 7. Customer quick-start guide and preview assets
 
 Created:
 - `BRS_Job_Application_Readiness_Companion_Quick_Start_Guide_v1_1.pdf`
@@ -61,14 +82,14 @@ The guide explains the six-sheet workflow, how to use the Answer Bank, Resume Ve
 
 The two PNGs are **designed promotional illustrations**, not screenshots of the live workbook. They must not be represented as actual workbook screenshots or used to imply unverified app compatibility.
 
-## 6. Privacy and truthful-use checks
+## 8. Privacy and truthful-use checks
 
 - The workbook guidance warns users not to store passwords, bank details, government identity numbers, private account credentials or sensitive documents.
 - Answer examples should be adapted to the applicant's real experience; users should not invent qualifications or achievements.
 - Evidence mapping connects a requirement to genuine coursework, projects, volunteering, training, or work evidence.
 - The checklist is a manual quality aid, not an ATS or hiring-outcome guarantee.
 
-## 7. Known limitations and open release gates
+## 9. Known limitations and open release gates
 
 The following have **not** been verified and must not be advertised as supported:
 
@@ -77,20 +98,20 @@ The following have **not** been verified and must not be advertised as supported
 3. Compatibility with other Android spreadsheet applications.
 4. Accessibility and usability testing with real first-time job seekers.
 5. Cross-version formula and dropdown behavior in all target spreadsheet apps.
-6. Final review of all guide and preview text at actual marketplace image sizes.
+6. Final review of guide and preview text at actual marketplace image sizes.
 7. Real-user acceptance testing and support process.
 
 This is internal prototype QA, not external user acceptance testing or certification.
 
-## 8. Release decision
+## 10. Release decision
 
 **HOLD — do not publish as a paid customer-ready product yet.**
 
-The v1.1 prototype passed the structural, basic formula and checklist edge-case tests available in this environment. The quick-start guide and promotional illustrations are prepared, but customer release requires real user usability testing, target mobile spreadsheet checks, final proofing and correction of any issues found. Keep the existing B.R.S Job Search Toolkit Premium Edition unchanged; this companion is a separate add-on.
+The v1.1 prototype passed the structural, basic formula, checklist edge-case and simulated workflow tests available in this environment. The quick-start guide, promotional illustrations and mobile test checklist are prepared, but customer release requires real user usability testing, target mobile spreadsheet checks, final proofing and correction of any issues found. Keep the existing B.R.S Job Search Toolkit Premium Edition unchanged; this companion is a separate add-on.
 
-## 9. Next actions
+## 11. Next actions
 
-1. Review the workbook and guide wording at mobile screen size.
-2. Test import, dropdowns, formulas, filters and editing in Google Sheets and Excel for Android.
-3. Ask a small number of job seekers to complete a realistic workflow and record friction points.
-4. Correct any defects, re-run the QA matrix and then decide whether to prepare marketplace listing materials.
+1. Run the mobile compatibility checklist in Google Sheets and Excel for Android.
+2. Ask a small number of job seekers to complete a realistic workflow and record friction points.
+3. Correct any defects and re-run the QA matrix.
+4. Only then decide whether to prepare final marketplace listing materials.
