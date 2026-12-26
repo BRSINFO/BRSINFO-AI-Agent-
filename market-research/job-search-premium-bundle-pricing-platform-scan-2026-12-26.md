@@ -191,3 +191,15 @@ Created private preparation archive:
 Email status: the support clarification draft is prepared, but no email integration is available in this session and no email was sent. The user has authorized proceeding; they may send the draft manually to info@kreato.co.in.
 
 No Kreato account created, no KYC submitted, no product uploaded, no listing published, no payment accepted. RELEASE HOLD remains in force pending written platform clarification and real-user/mobile compatibility tests.
+
+
+## 13. Android / Google Sheets test materials prepared — 26 December 2026
+
+Created:
+- BRS_Mobile_Compatibility_Test_Log_v1.xlsx — 15 test cases covering open, navigation, intended input cells, formula protection, recalculation, dropdowns, chart rendering, Google Sheets import, save/reopen and regression notes.
+- BRS_Android_Test_Run_Guide_v1.pdf — short-session, step-by-step real-device test guide with stop conditions and release gate.
+- Combined pack: BRS_Next_Stage_Mobile_Test_Pack_v1.zip (4 entries; ZIP integrity passed), including both new test documents, existing candidate bundle and previous private store preparation pack.
+
+These are test instruments only. No Android / Google Sheets device test has been performed by the assistant; no compatibility claim is made. The user can start with the shortest first session: open both candidate files in Excel Android and record Pass/Fail/Blocked. Use copies only and fictional data. Continue Google Sheets testing separately.
+
+Release remains HOLD. No marketplace account, KYC, upload, public listing or payment has been performed.
