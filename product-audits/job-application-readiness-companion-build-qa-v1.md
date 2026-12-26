@@ -45,3 +45,27 @@ The tracker contains capacity for 15 tester records and 90 task records, with dr
 Privacy rule: use tester codes only. Do not collect names, phone numbers, email addresses, actual resume contents or sensitive personal data.
 
 **Release remains HOLD.** Actual Android / Google Sheets tests and real-user feedback are still outstanding.
+
+
+## 15. Premium bundle release planning — 26 December 2026
+
+The proposed customer-facing bundle combines two separate products without modifying or overwriting the approved Job Search Toolkit Premium Edition:
+1. B.R.S Job Search Toolkit Premium Edition — the existing application tracker, dashboard, interview preparation and weekly planning workbook.
+2. B.R.S Job Application Readiness Companion v1.2 — the separate preparation workflow covering answer bank, resume versions, evidence mapping and pre-submit checks.
+
+The Companion remains a separate add-on workbook. The bundle must include the correct versioned workbooks, matching quick-start documentation, clear product scope and limitations, and genuine product screenshots before a public listing is prepared.
+
+### Release conditions
+
+- Preserve the existing Premium Toolkit workbook and its approved navy-and-gold cover direction.
+- Keep the Companion's release status on HOLD until actual Android spreadsheet-app and Google Sheets testing is completed.
+- Conduct real-user sessions using tester codes and the prepared feedback tracker; collect no personal identifiers or actual resume contents.
+- Resolve and retest all critical and high-severity defects.
+- Verify that both workbooks open, save, close and reopen correctly in the intended target apps; do not infer compatibility from desktop LibreOffice testing.
+- Prepare accurate listing copy and previews. Do not claim ATS scoring, autofill, automatic job applications, guaranteed employment, or unverified app compatibility.
+- Research marketplace rules, fees, payout requirements, refund terms and digital-download delivery before selecting a sales channel.
+- Treat willingness to pay and conversion as unvalidated until genuine customer evidence exists.
+
+### Current decision
+
+**Bundle concept approved for preparation; public paid release NOT approved.** The Companion's technical desktop regression checks are documented, but real-device compatibility, real-user usability and market willingness to pay remain unverified. The bundle must not be described as customer-ready or launched for paid sales until the release conditions above are evidenced.
