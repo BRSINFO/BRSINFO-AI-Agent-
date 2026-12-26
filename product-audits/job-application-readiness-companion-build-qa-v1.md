@@ -110,3 +110,25 @@ Performed a fresh structural inspection and LibreOffice headless recalculation o
 These are repeatable desktop/LibreOffice structural and formula tests using fictional data. They do not test Excel mobile, Google Sheets mobile, Android display/keyboard usability, real-world user comprehension, marketplace demand, payment processing or delivery. No external testers were contacted and no real-user validation is claimed.
 
 **Release remains HOLD.** Desktop self-tests passed for the tested scenarios; real target-app and real-user testing remain outstanding.
+
+
+## 17. Combined bundle package and workbook round-trip audit — 26 December 2026
+
+Performed an additional local audit of the two source workbooks and the assembled 14-file internal ZIP package.
+
+### Source workbook structure audit
+- Toolkit: expected six sheets; 219 formulas; four sheets with dropdown validations (Applications 3, Interview Prep 1); freeze panes present on all six sheets; no external workbook links; no hidden sheets; not macro-enabled.
+- Companion v1.2: expected six sheets; 152 formulas; four sheets with dropdown validations (Answer Bank 3, Resume Versions 2, Evidence Map 3, Pre-submit Check 2); freeze panes present on all six sheets; no external workbook links; no hidden sheets; not macro-enabled.
+
+### LibreOffice round-trip check
+Both source workbooks were opened and converted through LibreOffice 25.2 headless using isolated user profiles. The resulting workbooks retained their expected six sheet names and formula counts (Toolkit 219; Companion 152). A scan of recalculated cached cells found no spreadsheet error values. This is a desktop LibreOffice round-trip check, not Android or Google Sheets compatibility evidence.
+
+### Package integrity and source identity
+- ZIP archive integrity test passed; 14 files enumerated.
+- The two workbook files inside the ZIP were byte-for-byte identical to the approved source workbooks, verified using SHA-256 hashes.
+- The package includes two user guides, cover/illustrative previews, testing documents, release notes and an unpublished draft listing.
+
+### Limitations and release decision
+No real Android device or Google Sheets app was operated in this audit. No independent real-user test or willingness-to-pay validation was performed. Illustrative preview art is not a screenshot of the workbook UI. Desktop structure, formula and package checks do not establish mobile usability or customer acceptance.
+
+**Release remains HOLD.** Do not claim Android/Google Sheets compatibility or paid-customer readiness. Next release gates: real-device open/edit/save/reopen checks, accessibility/mobile layout review, real-user task sessions, defect closure/retest, and marketplace/payment/delivery policy checks.
