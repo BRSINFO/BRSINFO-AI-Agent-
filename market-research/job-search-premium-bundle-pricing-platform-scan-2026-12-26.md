@@ -66,3 +66,36 @@ Hosted checkout means customers generally pay on the platform/gateway checkout r
 
 ## 6. Release gate
 The product remains RELEASE HOLD. No listing should be published and no paid order accepted until Android Excel / Google Sheets testing and genuine first-time-user testing are completed, critical/high defects are closed and retested, and the platform/payment/delivery checks above are verified.
+
+
+## 7. Seller onboarding, payouts and refund review — 26 December 2026
+
+### Payhip + Razorpay / PayU
+- Payhip's India-specific Razorpay and PayU setup articles say Indian sellers can connect these processors, subject to account eligibility and verification. Payhip requires the store currency to match the gateway currency.
+- For Razorpay / PayU on Payhip, the documentation describes funds being processed to the gateway and Payhip fees billed separately monthly. Actual bank settlement is controlled by the payment provider and its payout schedule.
+- Razorpay onboarding says unregistered individual businesses can onboard using personal PAN, CKYC or alternative identity verification, and must provide bank account number and IFSC for settlement. Additional documents / Video KYC may be requested.
+- Payhip's terms grant it a non-exclusive worldwide licence to reproduce/distribute uploaded content for sales fulfilment, while the creator retains other IP rights. Review the full terms and end-user licence before uploading.
+- Payhip advises sellers to publish clear refund terms and terms of service to help protect against chargebacks.
+
+References: https://help.payhip.com/article/368-connect-your-razorpay-account ; https://help.payhip.com/article/370-connect-your-payu-account ; https://help.payhip.com/article/173-how-do-i-get-paid ; https://razorpay.com/docs/payments/set-up ; https://razorpay.com/docs/payments/business-types-kyc-documents ; https://payhip.com/terms ; https://help.payhip.com/article/287-protect-yourself-against-chargebacks
+
+### Kreato
+- Pricing page says 5% seller fee plus 18% GST on that fee; no monthly/setup fee; buyer pays an additional 3% checkout fee unless seller absorbs it; platform says it pays Razorpay charges; weekly payout Fridays after ₹100 balance; PAN required for payouts. Verify tax statements against applicable rules and the actual seller agreement.
+- On a ₹299 product: seller fee ₹14.95 + GST ₹2.69 = ₹17.64; seller receives approximately ₹281.36 before TDS or other adjustments. Buyer fee is ₹8.97 if not absorbed, making buyer total ₹307.97.
+- Seller page states instant digital delivery and weekly payouts. Public refund policy says accessed/downloaded digital files are generally non-refundable but allows exceptions for non-delivery, material mismatch, duplicate charge or an explicitly offered guarantee. The refund page uses kreato.shop while seller/pricing pages use kreato.co.in; confirm the applicable policy and legal entity during onboarding.
+- Kreato describes itself as a product of CLYROSOFT SOLUTIONS (OPC) PRIVATE LIMITED. Review seller agreement, privacy, disputes, chargebacks and payout holds before onboarding.
+
+References: https://kreato.co.in/pricing ; https://kreato.co.in/lp/sell-digital-products-india ; https://kreato.co.in/about ; https://www.kreato.shop/refund
+
+## 8. Provisional platform decision
+**First test: Kreato**, only if the complete seller agreement, refund policy, payout terms and onboarding are acceptable. It appears simpler for INR/UPI-first sales and states it handles Razorpay charges and file delivery. Main cautions: buyer checkout fee and verification of seller terms, privacy, disputes, refunds and domain/legal-entity consistency.
+
+**Fallback: Payhip + Razorpay**, if Kreato's legal terms or onboarding are unclear. Payhip's payment integration documentation is explicit, but it charges 5% plus gateway fees; settlement and KYC remain subject to the gateway.
+
+No account has been created, no KYC submitted, no bank/PAN information collected, no product uploaded and no listing published.
+
+## 9. Immediate next steps
+1. Review complete Kreato seller agreement, privacy policy, payout and dispute terms before account creation.
+2. If acceptable, create a private/draft store only; do not publish or accept payment.
+3. Test download delivery using a clearly marked test product only after understanding any payment/refund consequences.
+4. Maintain Release HOLD until Android/Google Sheets and real-user tests pass.
