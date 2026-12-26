@@ -69,3 +69,22 @@ The Companion remains a separate add-on workbook. The bundle must include the co
 ### Current decision
 
 **Bundle concept approved for preparation; public paid release NOT approved.** The Companion's technical desktop regression checks are documented, but real-device compatibility, real-user usability and market willingness to pay remain unverified. The bundle must not be described as customer-ready or launched for paid sales until the release conditions above are evidenced.
+
+
+## 16. B.R.S Job Search Premium Bundle v1.0 internal package assembled — 26 December 2026
+
+Assembled and integrity-checked the internal test-candidate bundle ZIP. It contains 14 files across product workbooks, separate user guides, illustrative preview assets, user-testing materials and release documents.
+
+Included product files:
+- Existing BRS_Job_Search_Toolkit_Premium.xlsx (preserved; not modified).
+- BRS_Job_Application_Readiness_Companion_v1_2_Mobile_Layout.xlsx (included as v1.2).
+
+Included supporting files:
+- Separate Toolkit and Companion guides.
+- One newly prepared bundle cover preview and two previously prepared illustrative Companion previews. These are promotional artwork, not actual workbook screenshots.
+- Mobile compatibility checklist, real-user feedback form, user-session guide and blank feedback tracker.
+- Bundle overview/release notes and a draft marketplace listing explicitly marked NOT PUBLISHED.
+
+The ZIP passed archive integrity verification. This is a packaging check only; it does not constitute end-user workbook compatibility testing or market validation.
+
+**Release remains HOLD.** The ZIP is an internal test-candidate package, not an approved paid-customer release. Android / Google Sheets testing, real-user sessions, defect remediation/retesting and marketplace/payment/delivery checks remain outstanding. The two workbooks are separate and do not automatically sync.
