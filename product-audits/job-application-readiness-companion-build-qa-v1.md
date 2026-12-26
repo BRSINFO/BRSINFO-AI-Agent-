@@ -1,7 +1,7 @@
-# B.R.S Job Application Readiness Companion v1 — Build & QA Report
+# B.R.S Job Application Readiness Companion — Build & QA Report v1.1
 
-**Status:** Prototype build complete; internal structural and formula checks passed. Not yet approved for customer release.  
-**Workbook:** `BRS_Job_Application_Readiness_Companion_v1.xlsx`  
+**Status:** Prototype v1.1; internal structural and formula checks passed. Customer release remains on hold.  
+**Workbook:** `BRS_Job_Application_Readiness_Companion_v1_1.xlsx`  
 **Specification:** [Job Application Readiness Companion v1 specification](../product-specs/job-application-readiness-companion-v1-spec.md)  
 **QA update:** 26 December 2026
 
@@ -24,8 +24,6 @@ It does **not** autofill or submit job applications, send messages, calculate AT
 
 ## 3. Structural QA
 
-A fresh inspection of the generated workbook confirmed:
-
 - Six expected worksheets are present.
 - 152 formulas: 100 Answer Bank IDs, 50 Resume Version IDs, and 2 checklist summary formulas.
 - Dropdown validation counts: Answer Bank (3), Resume Versions (2), Evidence Map (3), Pre-submit Check (2).
@@ -34,27 +32,36 @@ A fresh inspection of the generated workbook confirmed:
 
 **Result: Pass for the structural checks performed.**
 
-## 4. Formula and recalculation tests
+## 4. Formula correction in v1.1
 
-The workbook was recalculated using LibreOffice as an independent formula-engine check.
+During a deeper edge-case review, the checklist completion formula was found to count a row marked Completed = Yes even when Applies? = Not Applicable. That could inflate the completion percentage.
+
+The formula was corrected in v1.1 so that only rows marked both Applies? = Yes and Completed? = Yes contribute to completed checks. The denominator continues to include only applicable Yes/No rows. Automatic recalculation on open is enabled.
+
+## 5. Recalculation and edge-case tests
+
+Recalculated test copies using LibreOffice.
 
 | Test | Expected | Observed | Result |
 |---|---:|---:|---|
 | Blank checklist completion | 0% | 0% | Pass |
 | Blank checklist outstanding checks | 14 | 14 | Pass |
-| Checklist with 5 of 14 checks completed | 35.7% | 35.7% | Pass |
+| 5 of 14 applicable checks completed | 35.7% | 35.7% | Pass |
 | Outstanding checks after 5 completions | 9 | 9 | Pass |
+| One Not Applicable row marked Completed = Yes, plus one applicable completed row | 7.7% (1 of 13 applicable) | 7.7% | Pass |
+| All 14 checks marked Not Applicable | 0% | 0% | Pass |
+| Outstanding checks when all are Not Applicable | 0 | 0 | Pass |
 
-The source workbook was not modified during recalculation; test copies were used.
+Test copies were used; the original v1 workbook was not modified.
 
-## 5. Privacy and truthful-use checks
+## 6. Privacy and truthful-use checks
 
 - The workbook guidance warns users not to store passwords, bank details, government identity numbers, or sensitive documents.
 - Answer examples should be adapted to the applicant's real experience; users should not invent qualifications or achievements.
 - Evidence mapping connects a requirement to genuine coursework, projects, volunteering, training, or work evidence.
 - The checklist is a manual quality aid, not an ATS or hiring-outcome guarantee.
 
-## 6. Known limitations and open release gates
+## 7. Known limitations and open release gates
 
 The following have **not** been verified and must not be advertised as supported:
 
@@ -67,15 +74,15 @@ The following have **not** been verified and must not be advertised as supported
 
 This is internal prototype QA, not external user acceptance testing or certification.
 
-## 7. Release decision
+## 8. Release decision
 
 **HOLD — do not publish as a paid customer-ready product yet.**
 
-The prototype passed the structural and basic formula tests available in this environment. Before release, conduct a small usability test with real job seekers, verify the workbook in target mobile spreadsheet apps, review all instructions and examples, and fix any issues found. Keep the existing B.R.S Job Search Toolkit Premium Edition unchanged; this companion is a separate add-on.
+The v1.1 prototype passed the structural, basic formula and checklist edge-case tests available in this environment. Before release, conduct a small usability test with real job seekers, verify the workbook in target mobile spreadsheet apps, review all instructions and examples, and fix any issues found. Keep the existing B.R.S Job Search Toolkit Premium Edition unchanged; this companion is a separate add-on.
 
-## 8. Next actions
+## 9. Next actions
 
 1. Review sheet instructions and simplify confusing wording.
 2. Test import, dropdowns, formulas, filters and editing in Google Sheets and Excel for Android.
 3. Create a customer-facing quick-start guide and final preview images after layout stabilizes.
-4. Re-run the QA matrix after workbook changes and update this report with dated results.
+4. Re-run the QA matrix after any workbook changes and update this report with dated results.
